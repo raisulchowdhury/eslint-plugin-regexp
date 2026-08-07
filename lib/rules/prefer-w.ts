@@ -98,6 +98,14 @@ export default createRule("prefer-w", {
                         return
                     }
 
+                    // Under Unicode-aware ignore-case matching, `\w` includes
+                    // additional code points that case-fold to ASCII word
+                    // characters. The ASCII-range shortcut below is therefore
+                    // only safe when Unicode-aware ignore-case matching is off.
+                    if (flags.ignoreCase && (flags.unicode || flags.unicodeSets)) {
+                        return
+                    }
+
                     const lowerAToZ: CharacterClassElement[] = []
                     const capitalAToZ: CharacterClassElement[] = []
                     const digit: CharacterClassElement[] = []
